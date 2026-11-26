@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Hind Siliguri", system-ui, sans-serif;
+  --font-sans: "Hind Siliguri", "Outfit", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-appy-coral: #FF2D6B;
+  --color-appy-cyan: #00F0FF;
+  --color-appy-obsidian: #09090D;
+  --color-appy-surface: #12121A;
+  --color-appy-elevated: #1A1A25;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    background-color: #09090D;
+    color: #F4F4F7;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Hide scrollbars cleanly for vertical TikTok-style snap feed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth vinyl disc spin */
+@keyframes appy-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl {
+  animation: appy-spin-slow 6s linear infinite;
+}
+
+.animate-vinyl-paused {
+  animation: appy-spin-slow 6s linear infinite;
+  animation-play-state: paused;
+}
+
+/* Audio marquee */
+@keyframes appy-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: appy-marquee 12s linear infinite;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-vinyl,
+  .animate-marquee {
+    animation: none;
+  }
+}

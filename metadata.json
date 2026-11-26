@@ -1,0 +1,6 @@
+{
+  "name": "অ্যাপী (Appy)",
+  "description": "Short-form vertical video and reels community featuring instant swipe feeds, camera and clip creation studio, live likes, comments, and mobile authentication.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
